@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AwaazSetu | Your Voice, Your Access</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f7ff;
+ color:#172554;
+}
+header{
+ background:#153e9b;
+ color:white;
+ padding:22px 18px;
+}
+.logo{font-size:27px;font-weight:bold}
+.tagline{font-size:13px;margin-top:6px;color:#dbeafe}
+main{max-width:650px;margin:auto;padding:20px}
+.welcome{
+ background:white;padding:24px;border-radius:18px;
+ box-shadow:0 4px 16px #dbe3f4;
+}
+h1{font-size:27px;margin-top:0}
+p{line-height:1.6;color:#52617a}
+h2{font-size:19px}
+select,input,button{
+ width:100%;padding:14px;margin:8px 0;
+ border-radius:10px;font-size:15px;
+}
+select,input{border:1px solid #cbd5e1;background:white}
+button{
+ border:0;background:#194dc2;color:white;
+ font-weight:bold;cursor:pointer;
+}
+button:active{opacity:.8}
+.voice{
+ background:#e9efff;padding:18px;
+ border-radius:15px;margin-top:18px;
+ text-align:center;
+}
+.mic{font-size:35px}
+#status{font-size:13px;color:#52617a}
+#answer{
+ background:white;padding:18px;border-radius:14px;
+ margin-top:18px;min-height:90px;
+ white-space:pre-wrap;line-height:1.6;
+}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.topic{
+ background:#e9efff;padding:16px;
+ border-radius:12px;text-align:center;
+ color:#153e9b;font-weight:bold;
+ cursor:pointer;
+}
+footer{text-align:center;padding:25px;color:#64748b;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🗣️ AwaazSetu</div>
+ <div class="tagline">Your Voice. Your Access. Your Possibilities.</div>
+</header>
+
+<main>
+ <section class="welcome">
+  <h1>How can we help you today?</h1>
+  <p>Speak naturally. Ask your question. Get simple guidance for everyday digital services.</p>
+
+  <h2>Choose your language</h2>
+  <select id="language">
+   <option value="en-IN">English (India)</option>
+   <option value="hi-IN">Hindi</option>
+   <option value="mr-IN">Marathi</option>
+  </select>
+
+  <div class="voice">
+   <div class="mic">🎙️</div>
+   <h2>Talk to AwaazSetu</h2>
+   <p>Tap the button and speak your question.</p>
+   <button onclick="startListening()">Start speaking 🎤</button>
+   <div id="status">Ready to listen</div>
+  </div>
+
+  <h2>Or type your question</h2>
+  <input id="question" type="text"
+   placeholder="Example: How can I find a scholarship?">
+  <button onclick="answerQuestion()">Ask AwaazSetu →</button>
+
+  <div id="answer">
+   Your answer will appear here.
+  </div>
+  <button onclick="speakAnswer()">🔊 Listen to the answer</button>
+ </section>
+
+ <h2>Explore our services</h2>
+ <div class="topics">
+  <div class="topic" onclick="askTopic('scholarship')">🎓<br>Scholarships</div>
+  <div class="topic" onclick="askTopic('government scheme')">🏛️<br>Government schemes</div>
+  <div class="topic" onclick="askTopic('public service')">📋<br>Public services</div>
+  <div class="topic" onclick="askTopic('digital assistance')">💻<br>Digital help</div>
+ </div>
+</main>
+
+<footer>
+ AwaazSetu | Making digital India accessible through conversation.
+<br>Prototype version. Always verify official eligibility and application details.
+</footer>
+
+<script>
+let lastAnswer = "";
+
+function askTopic(topic){
+ document.getElementById("question").value =
+ "Help me understand " + topic;
+ answerQuestion();
+}
+
+function answerQuestion(){
+ const q = document.getElementById("question").value
+ .toLowerCase();
+ let response = "";
+
+ if(!q.trim()){
+  response = "Please type or speak a question first.";
+ }
+ else if(q.includes("scholarship") ||
+         q.includes("education") ||
+         q.includes("student")){
+  response =
+  "Let's explore scholarship opportunities!\n\n" +
+  "Step 1: Identify your current education level.\n" +
+  "Step 2: Check scholarships offered by government departments and institutions.\n" +
+  "Step 3: Review eligibility, income criteria and deadlines.\n" +
+  "Step 4: Prepare documents such as marksheets and income certificates if required.\n" +
+  "Step 5: Apply through the relevant official scholarship portal.\n\n" +
+  "Which course or education level are you studying? I can guide you further.";
+ }
+ else if(q.includes("scheme") ||
+         q.includes("government")){
+  response =
+  "I can help you understand government schemes.\n\n" +
+  "Step 1: Tell me the scheme name or the type of support you need.\n" +
+  "Step 2: We will identify the responsible government department.\n" +
+  "Step 3: Check eligibility and required documents.\n" +
+  "Step 4: Find the official application process.\n\n" +
+  "Please verify current details on the relevant official government website.";
+ }
+ else if(q.includes("form") ||
+         q.includes("document") ||
+         q.includes("certificate") ||
+         q.includes("public service")){
+  response =
+  "I can help you understand public-service procedures.\n\n" +
+  "First, tell me which form, certificate or service you need. " +
+  "I will help you identify the documents, the responsible department " +
+  "and the steps you need to follow.";
+ }
+ else{
+  response =
+  "Thank you for your question! I am AwaazSetu, your digital assistance guide.\n\n" +
+  "I can currently demonstrate guidance for scholarships, government schemes, " +
+  "public services and everyday digital tasks.\n\n" +
+  "Please tell me a little more about what you need.";
+ }
+
+ lastAnswer = response;
+ document.getElementById("answer").innerText = response;
+}
+
+function startListening(){
+ const SpeechRecognition =
+ window.SpeechRecognition ||
+ window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+  document.getElementById("status").innerText =
+  "Voice recognition is not supported in this browser. Please type your question.";
+  return;
+ }
+
+ const recognition = new SpeechRecognition();
+ recognition.lang = document.getElementById("language").value;
+ recognition.interimResults = false;
+ recognition.maxAlternatives = 1;
+
+ document.getElementById("status").innerText = "Listening...";
+
+ recognition.onresult = function(event){
+  const text = event.results[0][0].transcript;
+  document.getElementById("question").value = text;
+  document.getElementById("status").innerText =
+  "You said: " + text;
+  answerQuestion();
+ };
+
+ recognition.onerror = function(){
+  document.getElementById("status").innerText =
+  "Could not recognise your voice. Please try again or type your question.";
+ };
+
+ recognition.onend = function(){
+  if(document.getElementById("status").innerText === "Listening..."){
+   document.getElementById("status").innerText = "Listening stopped.";
+  }
+ };
+
+ recognition.start();
+}
+
+function speakAnswer(){
+ if(!lastAnswer){
+  document.getElementById("status").innerText =
+  "Ask a question first.";
+  return;
+ }
+
+ if(!window.speechSynthesis){
+  document.getElementById("status").innerText =
+  "Speech playback is unavailable.";
+  return;
+ }
+
+ window.speechSynthesis.cancel();
+ const speech = new SpeechSynthesisUtterance(lastAnswer);
+ speech.lang = document.getElementById("language").value;
+ window.speechSynthesis.speak(speech);
+}
+</script>
+</body>
+  </html>
+    
