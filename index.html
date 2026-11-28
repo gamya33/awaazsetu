@@ -120,58 +120,114 @@ function askTopic(topic){
  "Help me understand " + topic;
  answerQuestion();
 }
+let pendingTopic = null;
 
 function answerQuestion(){
  const q = document.getElementById("question").value
- .toLowerCase();
+ .trim().toLowerCase();
+
  let response = "";
 
- if(!q.trim()){
-  response = "Please type or speak a question first.";
+ if(!q){
+   response = "Please ask me a question first.";
  }
- else if(q.includes("scholarship") ||
-         q.includes("education") ||
-         q.includes("student")){
-  response =
-  "Let's explore scholarship opportunities!\n\n" +
-  "Step 1: Identify your current education level.\n" +
-  "Step 2: Check scholarships offered by government departments and institutions.\n" +
-  "Step 3: Review eligibility, income criteria and deadlines.\n" +
-  "Step 4: Prepare documents such as marksheets and income certificates if required.\n" +
-  "Step 5: Apply through the relevant official scholarship portal.\n\n" +
-  "Which course or education level are you studying? I can guide you further.";
+
+ else if(pendingTopic === "education"){
+   pendingTopic = null;
+   response =
+   "Thank you for sharing that information!\n\n" +
+   "Here are your next steps:\n" +
+   "1. Search for scholarships matching your education level.\n" +
+   "2. Check the eligibility requirements.\n" +
+   "3. Check application deadlines.\n" +
+   "4. Prepare the required documents.\n\n" +
+   "You can explore the National Scholarship Portal at scholarships.gov.in.\n\n" +
+   "Always verify current information through official sources.";
  }
- else if(q.includes("scheme") ||
-         q.includes("government")){
-  response =
-  "I can help you understand government schemes.\n\n" +
-  "Step 1: Tell me the scheme name or the type of support you need.\n" +
-  "Step 2: We will identify the responsible government department.\n" +
-  "Step 3: Check eligibility and required documents.\n" +
-  "Step 4: Find the official application process.\n\n" +
-  "Please verify current details on the relevant official government website.";
+
+ else if(pendingTopic === "scheme"){
+   pendingTopic = null;
+   response =
+   "Let's find the right government support.\n\n" +
+   "1. Identify the scheme category.\n" +
+   "2. Check who can apply.\n" +
+   "3. Review the benefits.\n" +
+   "4. Check required documents.\n" +
+   "5. Follow the official application procedure.\n\n" +
+   "Please verify scheme details through the relevant government department.";
  }
- else if(q.includes("form") ||
-         q.includes("document") ||
-         q.includes("certificate") ||
-         q.includes("public service")){
-  response =
-  "I can help you understand public-service procedures.\n\n" +
-  "First, tell me which form, certificate or service you need. " +
-  "I will help you identify the documents, the responsible department " +
-  "and the steps you need to follow.";
+
+ else if(pendingTopic === "service"){
+   pendingTopic = null;
+   response =
+   "Let's understand this service step by step.\n\n" +
+   "1. Identify the responsible department.\n" +
+   "2. Find its official website.\n" +
+   "3. Read the application instructions.\n" +
+   "4. Check the required documents.\n" +
+   "5. Review everything before submitting.";
  }
- else{
-  response =
-  "Thank you for your question! I am AwaazSetu, your digital assistance guide.\n\n" +
-  "I can currently demonstrate guidance for scholarships, government schemes, " +
-  "public services and everyday digital tasks.\n\n" +
-  "Please tell me a little more about what you need.";
+
+ else if(q.includes("scholarship") || q.includes("student")){
+   pendingTopic = "education";
+   response =
+   "I'd love to help you explore scholarships!\n\n" +
+   "First, what are you currently studying?\n\n" +
+   "For example:\n" +
+   "- Class 10\n" +
+   "- Class 12\n" +
+   "- Undergraduate degree\n" +
+   "- Postgraduate degree";
+ }
+
+ else if(q.includes("scheme") || q.includes("government")){
+   pendingTopic = "scheme";
+   response =
+   "I can help you explore government schemes!\n\n" +
+   "First, what kind of support are you looking for?\n\n" +
+   "- Education support\n" +
+   "- Financial assistance\n" +
+   "- Housing support\n" +
+   "- Employment opportunities";
+ }
+
+ else if(q.includes("form") || q.includes("document") ||
+         q.includes("certificate") || q.includes("public service")){
+   pendingTopic = "service";
+   response =
+   "Let's make the process easier!\n\n" +
+   "Which form, certificate or public service are you trying to access?\n\n" +
+   "Tell me its name, and I'll help explain the general process.";
+ }
+
+ else if(q.includes("hello") || q.includes("hi")){
+   response =
+   "Hello! Welcome to AwaazSetu.\n\n" +
+   "I can help you with education, government schemes, public services and digital tasks.\n\n" +
+   "What would you like help with?";
+ }
+
+ else if(q.includes("thank")){
+   response =
+   "You're welcome! AwaazSetu is always here to help make digital information easier to understand.";
+ }
+
+ else {
+   response =
+   "I want to understand your question better.\n\n" +
+   "Are you looking for help with:\n\n" +
+   "1. Education and scholarships\n" +
+   "2. Government schemes\n" +
+   "3. Public services\n" +
+   "4. Everyday digital assistance\n\n" +
+   "Please tell me a little more.";
  }
 
  lastAnswer = response;
  document.getElementById("answer").innerText = response;
+ document.getElementById("question").value = "";
 }
+
 
 function startListening(){
  const SpeechRecognition =
